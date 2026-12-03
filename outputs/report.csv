@@ -1,0 +1,17 @@
+type,input,risk_score,risk_category,explanation
+message,URGENT: Your SBI account has been suspended. Verify your KYC immediately at http://sbi-secure-login.xyz/verify,94,Critical,"This is almost certainly a scam or phishing attempt. Main reasons: it uses words common in scam messages ('http', 'verify', 'immediately', 'at http'); it creates fear or urgency; it contains a risky link (http://sbi-secure-login.xyz/verify...)."
+message,Congratulations! You won Rs 50000 in the Amazon lucky draw. Claim your prize now: https://bit.ly/3xYz9a,95,Critical,"This is almost certainly a scam or phishing attempt. Main reasons: it uses words common in scam messages ('now', 'claim', 'ly', 'https bit'); it offers money, prizes or refunds; it contains a risky link (https://bit.ly/3xYz9a...)."
+message,"Dear customer, share your OTP with our executive to get your refund.",83,Critical,"This is almost certainly a scam or phishing attempt. Main reasons: it uses words common in scam messages ('refund', 'dear', 'our', 'your refund'); it asks you to share a secret (OTP, PIN, password or bank details); it offers money, prizes or refunds."
+message,Your electricity will be disconnected tonight. Call +919876543210 immediately to update your bill.,74,High,"This is likely a scam or phishing attempt. Main reasons: it uses words common in scam messages ('will be', 'update', 'immediately', 'update your'); it creates fear or urgency."
+message,"Hey, are we meeting for the mini project review at 5 pm?",2,Low,This looks safe.
+message,Your OTP for HDFC login is 482913. Do not share it with anyone.,2,Low,This looks safe.
+message,Here is the project repo: https://github.com/team/mini-project,8,Low,This looks safe.
+message,Reminder: DBMS lab record submission is due on Monday.,5,Low,This looks safe.
+url,https://www.google.com/,0,Low,This looks safe.
+url,https://github.com/features/actions,0,Low,This looks safe.
+url,https://www.irctc.co.in/nget/train-search,0,Low,This looks safe.
+url,http://sbi-secure-login.xyz/verify,100,Critical,"This is almost certainly a scam or phishing attempt. Main reasons: it ends with a domain type often used in scams; it does not use secure HTTPS; its domain name has many hyphens; it has several scam-style words (login, verify, update...)."
+url,http://192.168.4.5/paytm/login.php?id=2291,86,Critical,This is almost certainly a scam or phishing attempt. Main reasons: it uses a raw IP address instead of a normal website name; it does not use secure HTTPS.
+url,http://www.amaz0n-verify.com/account/confirm,96,Critical,"This is almost certainly a scam or phishing attempt. Main reasons: it does not use secure HTTPS; it has several scam-style words (login, verify, update...); it pretends to be 'amazon' but is not the official amazon website."
+url,https://bit.ly/3xYz9a,72,High,"This is likely a scam or phishing attempt. Main reasons: it is a shortened link, so the real site is hidden."
+url,http://google.com@secure-update-kyc.top/login,100,Critical,"This is almost certainly a scam or phishing attempt. Main reasons: it contains '@', a trick used to hide the real destination; it ends with a domain type often used in scams; it does not use secure HTTPS; its domain name has many hyphens."

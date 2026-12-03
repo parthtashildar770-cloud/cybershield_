@@ -1,0 +1,17 @@
+type,input
+message,"URGENT: Your SBI account has been suspended. Verify your KYC immediately at http://sbi-secure-login.xyz/verify"
+message,"Congratulations! You won Rs 50000 in the Amazon lucky draw. Claim your prize now: https://bit.ly/3xYz9a"
+message,"Dear customer, share your OTP with our executive to get your refund."
+message,"Your electricity will be disconnected tonight. Call +919876543210 immediately to update your bill."
+message,"Hey, are we meeting for the mini project review at 5 pm?"
+message,"Your OTP for HDFC login is 482913. Do not share it with anyone."
+message,"Here is the project repo: https://github.com/team/mini-project"
+message,"Reminder: DBMS lab record submission is due on Monday."
+url,https://www.google.com/
+url,https://github.com/features/actions
+url,https://www.irctc.co.in/nget/train-search
+url,http://sbi-secure-login.xyz/verify
+url,http://192.168.4.5/paytm/login.php?id=2291
+url,http://www.amaz0n-verify.com/account/confirm
+url,https://bit.ly/3xYz9a
+url,http://google.com@secure-update-kyc.top/login
