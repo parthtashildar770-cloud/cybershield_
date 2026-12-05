@@ -87,7 +87,7 @@ python backend/app.py
 
 The backend runs at:
 
-http://127.0.0.1:5000
+http://127.0.0.1:5000/api/health
 
 4. Start the Frontend
 
