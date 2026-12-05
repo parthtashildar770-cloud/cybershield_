@@ -1,107 +1,231 @@
-# 🛡️ CyberShield – Scam & Phishing Detector (Mini Project)
+CyberShield – Phishing Detection System
 
-CyberShield checks a **message** (SMS / WhatsApp / email text) or a **URL** and tells you:
+CyberShield is a machine-learning-based cybersecurity project that detects potentially malicious URLs and phishing messages. It provides users with a simple web interface to scan suspicious links and messages and view their risk levels.
 
-1. a **risk score** (0–100),
-2. a **risk category** – `Low`, `Medium`, `High` or `Critical`,
-3. a **simple explanation** of why, and what to do next.
+Features
 
-**SDG link:** SDG 16 (Peace, Justice & Strong Institutions – reducing fraud) and SDG 12 (Responsible Consumption – protecting buyers from fake offers/products).
+- URL Detection: Analyzes URLs to identify potentially phishing websites.
+- Message Detection: Identifies potentially suspicious or phishing messages.
+- Machine Learning: Uses trained ML models and rule-based checks.
+- Risk Meter: Displays a visual risk score and category.
+- Explanation: Provides reasons and recommendations based on scan results.
+- Responsive Website: Designed to work on laptops and mobile devices.
+- No External AI API Required: Uses locally stored machine learning models.
 
----
+Technologies Used
 
-## How it works
+- Python
+- Flask
+- HTML
+- CSS
+- JavaScript
+- Scikit-learn
+- Pandas
+- NumPy
+- Joblib
 
-```
- Message ─► TF-IDF (word 1-2 grams) ─► Logistic Regression ─┐
-        └─► extracts links ─► URL model                     ├─► Risk engine ─► score + category + explanation
- URL ─────► TF-IDF (char 3-5 grams) + 17 hand-made features ┘     (ML probability + rule checks)
-            (length, IP address, '@', HTTPS, risky TLD, shortener, fake-brand check, ...)
-```
+Project Structure
 
-| Score | Category |
-|-------|----------|
-| 0 – 24 | 🟢 Low |
-| 25 – 49 | 🟡 Medium |
-| 50 – 74 | 🟠 High |
-| 75 – 100 | 🔴 Critical |
-
-The **ML part** gives a scam probability. The **rule part** adds points for clear red flags (OTP requests, urgency, IP-address links, fake brand names…) and produces the plain-English reasons.
-
-## Folder structure
-
-```
 cyberShield/
-├── app.py                    # Streamlit web app  (streamlit run app.py)
-├── cli.py                    # command-line version + batch report
-├── requirements.txt
-├── README.md
-├── data/
-│   ├── generate_datasets.py  # builds the CSV datasets (synthetic)
-│   ├── messages.csv          # text,label   (900 rows, 1 = scam, 0 = safe)
-│   ├── urls.csv              # url,label    (900 rows, 1 = malicious, 0 = safe)
-│   └── sample_inputs.csv     # demo inputs for `cli.py batch`
+│
+├── backend/
+│   └── app.py
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
 ├── src/
-│   ├── features.py           # URL features + rule checks
-│   ├── train.py              # trains both TF-IDF models
-│   └── predict.py            # risk engine (score, category, explanation)
-├── models/                   # saved models (created by training)
-├── outputs/                  # metrics.txt, report.csv
-└── tests/
-    └── test_cybershield.py   # unit tests
-```
+│   ├── predict.py
+│   ├── features.py
+│   ├── gauge.py
+│   └── train.py
+│
+├── models/
+│   ├── url_model.joblib
+│   └── message_model.joblib
+│
+├── data/
+│   ├── urls.csv
+│   ├── messages.csv
+│   └── generate_datasets.py
+│
+├── outputs/
+│
+├── requirements.txt
+├── app.py
+├── cli.py
+└── README.md
 
-## Setup & run
+Requirements
 
-```bash
+- Python 3.10 or later (use a Python version compatible with the installed dependencies).
+- Visual Studio Code or another code editor.
+- A modern web browser.
+- Required Python packages listed in "requirements.txt".
+
+Installation and Setup
+
+1. Clone the Repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+Navigate into the project directory:
+
+cd cyberShield
+
+2. Install Dependencies
+
 pip install -r requirements.txt
-python data/generate_datasets.py     # optional: regenerate datasets
-python -m src.train                  # train models (also happens automatically on first run)
-streamlit run app.py                 # open the web app
-```
 
-Without Streamlit:
+3. Start the Backend
 
-```bash
-python cli.py message "URGENT: Your SBI account is suspended. Verify KYC at http://sbi-secure-login.xyz"
-python cli.py url http://192.168.4.5/paytm/login.php
-python cli.py batch                  # writes outputs/report.csv
-python -m unittest discover -s tests -v
-```
+Run the Flask backend:
 
-## Example output
+python backend/app.py
 
-```
-Message: URGENT: Your SBI account has been suspended. Verify your KYC immediately at http://sbi-secure-login.xyz/verify
+The backend runs at:
 
-Risk category : Critical  (score 94/100)
-Explanation   : This is almost certainly a scam or phishing attempt. Main reasons: it uses words common in
-                scam messages ('http', 'verify', 'immediately', 'login'); it creates fear or urgency; it
-                contains a risky link (http://sbi-secure-login.xyz/verify...).
-What to do    : Do NOT click, reply or pay. Delete it, block the sender and report it (cybercrime.gov.in / 1930).
-```
+http://127.0.0.1:5000
 
-```
-Message: Your OTP for HDFC login is 482913. Do not share it with anyone.
-Risk category : Low (score 2/100)  ->  This looks safe.
-```
+4. Start the Frontend
 
-## About the datasets (important)
+Open the "frontend" folder in Visual Studio Code.
 
-The included CSVs are **synthetic** – generated from templates in `data/generate_datasets.py` (Indian-style bank/KYC/UPI/courier scams, plus safe messages and real-looking safe URLs). The model scores ~100% on its own test split because test and training rows come from the same templates, so **do not quote that number as real-world accuracy**.
+Right-click "index.html" and select Open with Live Server.
 
-For a stronger project, replace the CSVs with real data (same column names) and retrain:
-- Messages: UCI *SMS Spam Collection*
-- URLs: Kaggle *Malicious URLs dataset*, PhishTank / OpenPhish feeds
+The website will open in your browser, usually at:
 
-Then report the accuracy / precision / recall from `outputs/metrics.txt`.
+http://127.0.0.1:5500/index.html
 
-## Limitations
+Accessing CyberShield on a Mobile Device
 
-- It gives a risk *estimate*, not a guarantee; new scam styles can be missed.
-- Does not visit links or check domain age / blacklists (possible future work: VirusTotal / Google Safe Browsing API).
-- English (and Indian-English) text only.
+To access the website from a phone connected to the same Wi-Fi network:
 
-## Future work
+1. Configure the Flask server to listen on "0.0.0.0".
+2. Find your laptop's IPv4 address using:
 
-Fake product-review detection, Hindi/Kannada/Marathi messages, browser extension, Safe Browsing API, user feedback loop to retrain.
+ipconfig
+
+3. Update the API URL in "frontend/script.js":
+
+const API_URL = "http://YOUR_LAPTOP_IP:5000/api";
+
+4. Configure Live Server to accept LAN connections.
+5. Open the following address in your phone's browser:
+
+http://YOUR_LAPTOP_IP:5500/index.html
+
+Replace "YOUR_LAPTOP_IP" with your laptop's actual IPv4 address.
+
+Important: Both devices must be connected to the same Wi-Fi network. Allow the required connections through Windows Firewall on your private network if prompted.
+
+API Endpoints
+
+Method| Endpoint| Description
+GET| "/api/health"| Checks backend availability
+POST| "/api/scan-url"| Scans a URL
+POST| "/api/scan-message"| Scans a message
+
+Example URL Scan Request
+
+{
+  "url": "https://example.com"
+}
+
+Example Message Scan Request
+
+{
+  "message": "Your account requires verification. Please check this message."
+}
+
+Machine Learning Models
+
+CyberShield uses two trained machine learning models:
+
+- "url_model.joblib" – Used for URL classification.
+- "message_model.joblib" – Used for phishing-message classification.
+
+The models are loaded by the backend during execution. Retraining is not required every time the application starts.
+
+Important Notes
+
+- Keep the trained model files inside the "models" directory.
+- Install all dependencies before starting the backend.
+- The Flask development server is intended for development and local testing, not public production deployment.
+- Do not expose the development server directly to the public internet.
+- For public deployment, configure a production WSGI server, HTTPS, and appropriate hosting settings.
+- This system is a detection aid.
+
+User Interfaces
+
+CyberShield provides two user interfaces:
+
+1. Streamlit Interface
+
+The original interface is built using Streamlit and provides an interactive environment for testing the phishing detection models.
+
+Features:
+
+- URL phishing detection.
+- Phishing message detection.
+- Displays prediction results and risk levels.
+- Provides an easy-to-use interface for testing the ML models.
+
+Run Streamlit:
+
+From the project root directory, execute:
+
+streamlit run app.py
+
+The application will open in your browser, usually at:
+
+http://localhost:8501
+
+2. Separate Web Application
+
+CyberShield also includes a separate web application built using HTML, CSS, JavaScript, and Flask.
+
+The Flask backend connects the frontend to the trained machine learning models through REST API endpoints.
+
+Features:
+
+- Modern and responsive web interface.
+- URL and message scanning.
+- Visual risk meter.
+- Detection explanations and recommendations.
+- Supports access from other devices on the same local network when configured appropriately.
+
+Run the web application:
+
+Start the Flask backend:
+
+python backend/app.py
+
+Then open "frontend/index.html" using the VS Code Live Server extension.
+
+Application Architecture:
+
+             CyberShield
+                  |
+        ----------------------
+        |                    |
+ Streamlit Interface    Web Interface
+        |                    |
+        |                HTML / CSS /
+        |                JavaScript
+        |                    |
+        |                 Flask API
+        |                    |
+        ----------------------
+                  |
+           ML Detection Engine
+                  |
+          ------------------
+          |                |
+      URL Model       Message Model
+          |                |
+          ------------------
+                  |
+           Detection Results
