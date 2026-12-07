@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #080f1e;
+    color: #f1f5f9;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    background: #101b30;
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid #263752;
+}
+
+header h2 {
+    color: #38bdf8;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* MAIN SECTION */
+
+main {
+    max-width: 950px;
+    margin: 55px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+main h1 {
+    font-size: 36px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+main > p {
+    color: #94a3b8;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+/* SCANNER CARDS */
+
+.scanner {
+    background: #142139;
+    padding: 30px;
+    margin: 25px 0;
+    border: 1px solid #293d5c;
+    border-radius: 14px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.scanner:hover {
+    transform: translateY(-3px);
+}
+
+.scanner h2 {
+    color: #38bdf8;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+/* INPUT FIELDS */
+
+input,
+textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    border: 1px solid #3b506f;
+    border-radius: 8px;
+    background: #080f1e;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #718198;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 13px 25px;
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #0369a1;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* SCAN RESULTS */
+
+#urlResult,
+#messageResult {
+    margin-top: 25px;
+    padding: 15px;
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+#urlResult h3,
+#messageResult h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+#urlResult p,
+#messageResult p {
+    margin: 10px 0;
+}
+
+/* SINGLE RISK GAUGE */
+
+.gauge-container {
+    width: 100%;
+    max-width: 430px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gauge-container svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101b30;
+    border-top: 1px solid #263752;
+    text-align: center;
+    padding: 25px;
+    color: #718198;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    main {
+        margin: 30px auto;
+        padding: 15px;
+    }
+
+    main h1 {
+        font-size: 27px;
+    }
+
+    .scanner {
+        padding: 20px;
+    }
+
+    .scanner h2 {
+        font-size: 20px;
+    }
+
+    header h2 {
+        font-size: 24px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* Compact CyberShield Risk Meter */
+
+.risk-meter-container {
+    width: 100%;
+    max-width: 320px;
+    margin: 20px auto;
+    text-align: center;
+    padding: 10px;
+}
+
+.risk-meter-container h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.risk-meter-svg {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.safe-percentage {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.result-card {
+    padding: 20px;
+}
