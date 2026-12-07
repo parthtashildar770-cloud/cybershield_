@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000/api";
+const API_URL = "https://cybersheild-7z7a.onrender.com/api";
 
 // Risk meter colours
 const COLORS = {
